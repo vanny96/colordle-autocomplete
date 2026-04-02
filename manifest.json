@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Colordle Autocomplete",
+  "version": "1.0",
+  "description": "Adds autocomplete and color previews to Colordle.",
+  "action": {}, 
+  "author": "Your Name",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://colordle.ryantanen.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://colordle.ryantanen.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["colornames.csv"],
+      "matches": ["https://colordle.ryantanen.com/*"]
+    }
+  ]
+}
