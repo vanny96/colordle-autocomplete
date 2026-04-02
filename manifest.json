@@ -3,12 +3,14 @@
   "name": "Colordle Autocomplete",
   "version": "1.0",
   "description": "Adds autocomplete and color previews to Colordle.",
+  "icons": {
+    "16": "icons/colordle-autocomplete-16.png",
+    "48": "icons/colordle-autocomplete-48.png",
+    "128": "icons/colordle-autocomplete-128.png"
+  },
   "action": {}, 
   "author": "Giovanni Barbaro",
   "homepage_url": "https://github.com/vanny96/colordle-autocomplete",
-  "permissions": [
-    "activeTab"
-  ],
   "host_permissions": [
     "https://colordle.ryantanen.com/*"
   ],
