@@ -4,7 +4,8 @@
   "version": "1.0",
   "description": "Adds autocomplete and color previews to Colordle.",
   "action": {}, 
-  "author": "Your Name",
+  "author": "Giovanni Barbaro",
+  "homepage_url": "https://github.com/vanny96/colordle-autocomplete",
   "permissions": [
     "activeTab"
   ],
