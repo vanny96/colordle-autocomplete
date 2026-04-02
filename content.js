@@ -7,17 +7,15 @@ async function loadColors() {
     const text = await response.text();
 
     const lines = text.split('\n');
-    for (let i = 1; i < lines.length; i++) { 
+    for (let i = 1; i < lines.length; i++) {
         if (!lines[i].trim()) continue;
 
         const match = lines[i].split(",");
         if (match) {
             const name = match[0];
             const hex = match[1];
-            const valid = match[2] == "x"
-            if (valid) {
-                colorsData.push({ name, hex });
-            }
+            const bestOf = match[2] == "x"
+            colorsData.push({ name, hex });
         }
     }
 }
@@ -34,6 +32,9 @@ function setActiveToOptionInFocus(items) {
 function initAutocomplete() {
     const inputElement = Array.from(document.querySelectorAll('input.color-input'))
         .find(el => el.getClientRects().length > 0);
+
+    const confirmButton = Array.from(document.getElementsByTagName("button"))
+        .find((b) => b.innerText == "Test Color!")
 
     if (inputElement.dataset.autocompleteInit) return;
     inputElement.dataset.autocompleteInit = "true";
@@ -112,6 +113,12 @@ function initAutocomplete() {
             }
         }
     });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && !confirmButton.disabled) {
+            dropdown.style.display = 'none';
+        }
+    }, {capture: true});
 
     document.addEventListener('click', function (e) {
         if (e.target !== inputElement && e.target !== dropdown) {
